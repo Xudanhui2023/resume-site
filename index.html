@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>徐丹慧 - 个人简历</title>
+    <style>
+        /* ===== Reset & Base ===== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --primary: #1a365d;
+            --primary-light: #2a4a7f;
+            --accent: #3182ce;
+            --accent-light: #63b3ed;
+            --bg: #f7fafc;
+            --card-bg: #ffffff;
+            --text: #2d3748;
+            --text-light: #4a5568;
+            --text-muted: #718096;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: 0.25s ease;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.75;
+            font-size: 15px;
+        }
+
+        /* ===== Navigation ===== */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(26,54,93,0.97);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 56px;
+        }
+        .nav-brand {
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 4px;
+        }
+        .nav-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 14px;
+            padding: 6px 14px;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+        .nav-links a:hover {
+            color: #fff;
+            background: rgba(255,255,255,0.12);
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #2c5282 50%, var(--accent) 100%);
+            color: #fff;
+            padding: 72px 24px 56px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 70%, rgba(99,179,237,0.15) 0%, transparent 60%),
+                        radial-gradient(circle at 70% 30%, rgba(49,130,206,0.12) 0%, transparent 50%);
+        }
+        .hero-inner {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        .hero-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid rgba(255,255,255,0.5);
+            object-fit: cover;
+            object-position: top center;
+            flex-shrink: 0;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+        }
+        .hero-text { flex: 1; }
+        .hero-text h1 { font-size: 38px; font-weight: 800; letter-spacing: 0.04em; margin-bottom: 8px; }
+        .hero-text .subtitle { font-size: 17px; opacity: 0.9; margin-bottom: 24px; font-weight: 400; }
+        .hero-contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 14px;
+            opacity: 0.85;
+        }
+        .hero-contact span { display: flex; align-items: center; gap: 6px; }
+
+        /* ===== Section Layout ===== */
+        .section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 56px 24px;
+        }
+        .section-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 48px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        .section-header { margin-bottom: 36px; }
+        .section-header p { color: var(--text-muted); margin-top: 6px; font-size: 14px; }
+
+        /* ===== Cards ===== */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 28px 32px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+        .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-1px); }
+        .card h3 { font-size: 17px; color: var(--primary); margin-bottom: 6px; }
+        .card .meta { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+        .card .meta .tag {
+            background: #ebf4ff;
+            color: var(--accent);
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .card ul { padding-left: 20px; }
+        .card li { margin-bottom: 6px; font-size: 14px; color: var(--text-light); line-height: 1.7; }
+        .card li::marker { color: var(--accent); }
+
+        /* ===== Timeline (Work Experience) ===== */
+        .timeline { position: relative; padding-left: 32px; }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+        .timeline-item { position: relative; margin-bottom: 28px; }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -28px;
+            top: 6px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--bg);
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+        .timeline-item .card { margin-bottom: 0; }
+
+        /* ===== Skills Grid ===== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .skill-category h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .skill-category h4 .icon { font-size: 18px; }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .skill-tag {
+            background: #edf2f7;
+            color: var(--text-light);
+            padding: 5px 14px;
+            border-radius: 16px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        .skill-tag:hover { background: var(--accent); color: #fff; }
+        .skill-tag.highlight { background: #ebf4ff; color: var(--accent); font-weight: 600; }
+
+        /* ===== Two Column Layout ===== */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* ===== Projects ===== */
+        .project-card .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+        .project-card .duration {
+            font-size: 13px;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        /* ===== Self-Eval ===== */
+        .eval-card { text-align: center; }
+        .eval-card .quote {
+            font-size: 18px;
+            color: var(--text-light);
+            font-style: italic;
+            line-height: 1.8;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+        .eval-card .quote::before { content: '\201C'; font-size: 48px; color: var(--accent-light); vertical-align: -14px; margin-right: 6px; }
+        .eval-card .quote::after  { content: '\201D'; font-size: 48px; color: var(--accent-light); vertical-align: -20px; margin-left: 6px; }
+
+        /* ===== Footer ===== */
+        .footer {
+            background: var(--primary);
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            padding: 32px 24px;
+            font-size: 13px;
+        }
+        .footer a { color: var(--accent-light); text-decoration: none; }
+
+        /* ===== Back to Top ===== */
+        .back-top {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            border: none;
+            transition: var(--transition);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 50;
+        }
+        .back-top.visible { opacity: 1; pointer-events: auto; }
+        .back-top:hover { background: var(--accent); transform: translateY(-2px); }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            .hero { padding: 48px 20px 40px; }
+            .hero-inner { flex-direction: column; text-align: center; gap: 20px; }
+            .hero-avatar { width: 100px; height: 100px; }
+            .hero-text h1 { font-size: 28px; }
+            .hero-text .subtitle { font-size: 15px; }
+            .hero-contact { justify-content: center; gap: 12px; font-size: 13px; }
+            .section { padding: 40px 16px; }
+            .section-title { font-size: 22px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .card { padding: 20px 18px; }
+            .nav-links { display: none; }
+            .timeline { padding-left: 24px; }
+            .timeline-item::before { left: -21px; width: 12px; height: 12px; }
+        }
+        @media (max-width: 480px) {
+            .hero-text h1 { font-size: 24px; }
+            .hero-avatar { width: 80px; height: 80px; }
+            .section-title { font-size: 20px; }
+            .card h3 { font-size: 15px; }
+            .card li { font-size: 13px; }
+        }
+
+        /* ===== Print ===== */
+        @media print {
+            .nav, .back-top, .footer { display: none; }
+            .hero { padding: 24px; background: #fff !important; color: #000 !important; }
+            .hero h1, .section-title { color: #000 !important; }
+            .card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+            body { background: #fff; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== Navigation ===== -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <div class="nav-brand">徐丹慧 · 简历</div>
+            <ul class="nav-links">
+                <li><a href="#about">个人背景</a></li>
+                <li><a href="#summary">个人摘要</a></li>
+                <li><a href="#experience">工作经历</a></li>
+                <li><a href="#projects">项目经验</a></li>
+                <li><a href="#skills">专业技能</a></li>
+                <li><a href="#eval">自我评价</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===== Hero ===== -->
+    <header class="hero">
+        <div class="hero-inner">
+            <img class="hero-avatar" src="avatar.jpg" alt="徐丹慧">
+            <div class="hero-text">
+                <h1>徐丹慧</h1>
+                <p class="subtitle">项目经理 / 软件开发 · 9.5年金融科技经验</p>
+                <div class="hero-contact">
+                    <span>📧 xudanhui678@163.com</span>
+                    <span>📱 150 2669 2375</span>
+                    <span>📍 上海</span>
+                    <span>🎓 计算机科学与技术 硕士</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== 个人背景 ===== -->
+    <section class="section" id="about">
+        <div class="section-header">
+            <h2 class="section-title">个人背景</h2>
+            <p>教育经历与基本信息</p>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <h3>🎓 教育背景</h3>
+                <div style="margin-top:16px;">
+                    <div style="margin-bottom:16px;">
+                        <strong style="color:var(--primary);">天津工业大学（双一流）</strong>
+                        <span class="tag" style="margin-left:8px;">硕士</span>
+                        <p style="font-size:14px;color:var(--text-light);margin-top:2px;">计算机科学与技术 · 2013.09 – 2016.03</p>
+                    </div>
+                    <div>
+                        <strong style="color:var(--primary);">天津工业大学（双一流）</strong>
+                        <span class="tag" style="margin-left:8px;">学士</span>
+                        <p style="font-size:14px;color:var(--text-light);margin-top:2px;">计算机科学与技术 · 2009.09 – 2013.06</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>📋 基本信息</h3>
+                <div style="margin-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:14px;">
+                    <div><span style="color:var(--text-muted);">工作年限</span><br><strong>9.5 年</strong></div>
+                    <div><span style="color:var(--text-muted);">外语水平</span><br><strong>CET-6</strong></div>
+                    <div><span style="color:var(--text-muted);">期望职位</span><br><strong>项目经理</strong></div>
+                    <div><span style="color:var(--text-muted);">期望方向</span><br><strong>软件开发</strong></div>
+                    <div><span style="color:var(--text-muted);">证书资质</span><br><strong>PMP 认证</strong></div>
+                    <div><span style="color:var(--text-muted);">证书资质</span><br><strong>系统集成项目管理工程师</strong></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 个人摘要 ===== -->
+    <section class="section" id="summary" style="background:#fff; padding-top:56px; padding-bottom:56px; max-width:100%;">
+        <div style="max-width:1100px; margin:0 auto; padding:0 24px;">
+            <div class="section-header">
+                <h2 class="section-title">个人摘要</h2>
+                <p>核心能力与优势</p>
+            </div>
+            <div class="card" style="background:linear-gradient(135deg, #f0f5ff, #fff);">
+                <ul style="list-style:none; padding-left:0;">
+                    <li style="margin-bottom:14px; padding-left:24px; position:relative;">
+                        <span style="position:absolute; left:0; color:var(--accent);">◆</span>
+                        具备 <strong>9.5年金融科技领域</strong>的复合型经验，<strong>4年开发 + 5.5年项目管理</strong>经验。拥有从需求收集 → 产品设计 → 项目交付 → 系统运维的全流程闭环能力。具备将已验证的复杂系统项目管理、跨团队协同方法论成功迁移至新领域的能力，能快速学习新领域知识，驱动业务与流程效率的提升。
+                    </li>
+                    <li style="margin-bottom:14px; padding-left:24px; position:relative;">
+                        <span style="position:absolute; left:0; color:var(--accent);">◆</span>
+                        能高效协同业务、产品、研发、测试、运维及第三方机构（如银行、渠道方），主导需求对齐、方案评审、联调测试，确保项目目标一致与顺利交付。
+                    </li>
+                    <li style="margin-bottom:14px; padding-left:24px; position:relative;">
+                        <span style="position:absolute; left:0; color:var(--accent);">◆</span>
+                        具备扎实的开发基础（<strong>Java、Python、SQL</strong>），熟悉 Oracle、SQL Server、MySQL，了解软件开发生命周期，能与技术团队高效协作，推动需求落地。
+                    </li>
+                    <li style="padding-left:24px; position:relative;">
+                        <span style="position:absolute; left:0; color:var(--accent);">◆</span>
+                        拥有 <strong>7×24小时</strong>生产系统线上支持的丰富经验，能快速响应、精准定位并高效处理系统异常。熟悉 CI/CD 流程及相关工具 <strong>Jenkins（Pipeline）、Docker、Git、Maven</strong>等，熟悉 Linux 命令，掌握 Shell/Python 脚本开发。
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 工作经历 ===== -->
+    <section class="section" id="experience">
+        <div class="section-header">
+            <h2 class="section-title">工作经历</h2>
+            <p>9.5年金融科技行业经验</p>
+        </div>
+        <div class="timeline">
+
+            <!-- 永安 -->
+            <div class="timeline-item">
+                <div class="card">
+                    <h3>永安财产保险股份有限公司</h3>
+                    <div class="meta">
+                        <span class="tag">项目管理岗</span>
+                        <span>2022.03 – 2025.12</span>
+                        <span style="color:var(--text-muted);">3.5 年</span>
+                    </div>
+                    <ul>
+                        <li>独立承担信保系统的项目管理工作；主导信保系统与重庆农商银行-借呗、美团等渠道对接，最终项目按时高质量交付，成功实现业务从线下手工出单向线上自动化转型。</li>
+                        <li>负责信保业务系统的需求分析工作；按时输出高质量的需求规格说明书，并组织需求评审会议，保障项目稳定推进。</li>
+                        <li>支持信保系统的运维工作，处理生产问题报警及根本原因分析；完成美团项目的开发任务，支持信用险的数据分析工作，完成保费、理赔、账单等数据的核对与分析。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 复星保德信 -->
+            <div class="timeline-item">
+                <div class="card">
+                    <h3>复星保德信人寿保险有限公司</h3>
+                    <div class="meta">
+                        <span class="tag">项目管理岗</span>
+                        <span>2020.03 – 2022.02</span>
+                        <span style="color:var(--text-muted);">2 年</span>
+                    </div>
+                    <ul>
+                        <li>主导保险新产品开发，需求分析与规划；组织 IT 内部方案讨论，梳理需要改动的系统并评估，并行推动多产品高效、高质量上线。</li>
+                        <li>密切关注产品上线后的系统稳定性，协助定位问题及产品问题修复。</li>
+                        <li>跟踪产品需求、开发、测试等环节，协调排期，跟踪 BUG，定期产出产品周报，识别并管理风险；持续提升产品交付质量。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 建信 -->
+            <div class="timeline-item">
+                <div class="card">
+                    <h3>建信人寿保险股份有限公司</h3>
+                    <div class="meta">
+                        <span class="tag">系统开发</span>
+                        <span>2016.04 – 2020.03</span>
+                        <span style="color:var(--text-muted);">4 年</span>
+                    </div>
+                    <ul>
+                        <li>主导了短信系统、影像系统的前期开发和生产系统维护工作。</li>
+                        <li>独立完成了核心系统特案保全项目的前端 JS+HTML、后端 J2EE 开发、Oracle 数据库设计建表等工作，积累了扎实的技术实现能力。</li>
+                        <li>作为项目经理，成功主导保单打印平台、公文质量报表统计等项目，从立项、采购到上线验收的全流程，展现出优秀的项目统筹和资源协调能力。</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== 项目经验 ===== -->
+    <section class="section" id="projects" style="background:#fff; padding-top:56px; padding-bottom:56px; max-width:100%;">
+        <div style="max-width:1100px; margin:0 auto; padding:0 24px;">
+            <div class="section-header">
+                <h2 class="section-title">项目经验</h2>
+                <p>重点项目管理与开发案例</p>
+            </div>
+
+            <div class="grid-2">
+
+                <!-- Project 1 -->
+                <div class="card project-card">
+                    <div class="card-header">
+                        <h3>EAST 整改治理项目</h3>
+                        <span class="duration">2023.12 – 2024.06 · 6个月</span>
+                    </div>
+                    <div class="meta"><span class="tag">永安 · 项目管理</span></div>
+                    <p style="font-size:14px; color:var(--text-light); margin-bottom:8px;">
+                        根据金融监督管理总局陕西监管分局专项检查结果，对信保系统存在的数据质量问题进行整改。
+                    </p>
+                    <ul>
+                        <li>主导信保系统数据整改，提高数据完整性、准确性</li>
+                        <li>协同业务、产品及核心系统团队梳理数据问题，制定历史数据处理方案</li>
+                        <li>组织 UAT 测试，完成近 3 年历史保单数据清洗与补录</li>
+                        <li><strong>100% 完成 32 项数据问题整改，通过监管验收</strong></li>
+                    </ul>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="card project-card">
+                    <div class="card-header">
+                        <h3>重农商-借呗自动化项目</h3>
+                        <span class="duration">2023.03 – 2023.06 · 4个月</span>
+                    </div>
+                    <div class="meta"><span class="tag">永安 · 项目管理</span></div>
+                    <p style="font-size:14px; color:var(--text-light); margin-bottom:8px;">
+                        主导从"线下手工出单"到"信保系统线上自动对接"的完整流程改造。
+                    </p>
+                    <ul>
+                        <li>与重农商对齐业务规则与技术要求，协调内部运营、产品、开发团队</li>
+                        <li>主导编写需求、接口、测试方案等核心文档</li>
+                        <li>制定详细项目计划，联合调试，制定上线与回滚方案</li>
+                        <li><strong>上线后零业务故障、零数据错误</strong>，提高出单效率，节省人力成本</li>
+                    </ul>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="card project-card">
+                    <div class="card-header">
+                        <h3>重农商-美团项目</h3>
+                        <span class="duration">2022.06 – 2022.10 · 4个月</span>
+                    </div>
+                    <div class="meta"><span class="tag">永安 · 开发</span></div>
+                    <p style="font-size:14px; color:var(--text-light); margin-bottom:8px;">
+                        实现与重农商实时对接美团业务，完成承保、批改、理赔、冲销等功能。
+                    </p>
+                    <ul>
+                        <li>与重农商、美团三方对齐业务流程、账单文件与接口标准</li>
+                        <li>基于 Git + Jenkins + Docker 搭建项目 CI/CD 流水线，实现自动化构建与部署</li>
+                        <li>完成《需求说明书》《接口对接方案》《概要设计》等技术文档</li>
+                        <li>出单承保功能在 <strong>2 月内成功上线，核心接口成功率保持 99%</strong></li>
+                    </ul>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="card project-card">
+                    <div class="card-header">
+                        <h3>诊挺好医疗保险</h3>
+                        <span class="duration">2021.07 – 2021.09 · 3个月</span>
+                    </div>
+                    <div class="meta"><span class="tag">复保 · 项目管理</span></div>
+                    <p style="font-size:14px; color:var(--text-light); margin-bottom:8px;">
+                        一款在线问诊服务产品，完成 C 端与 TPA 的对接，确保产品按时上线开售。
+                    </p>
+                    <ul>
+                        <li>与业务、TPA 三方讨论对接方案，组织科技内部各团队评估业务需求</li>
+                        <li>梳理业务流程、需求评审、技术方案讨论、测试方案与案例评审</li>
+                        <li>跟进开发进度、SIT/UAT 测试及上线后验证</li>
+                        <li><strong>产品按排期高质量交付并按时上线开售</strong></li>
+                    </ul>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="card project-card">
+                    <div class="card-header">
+                        <h3>星无忧星动版计步产品</h3>
+                        <span class="duration">2021.03 – 2021.06 · 3个月</span>
+                    </div>
+                    <div class="meta"><span class="tag">复保 · 项目管理</span></div>
+                    <p style="font-size:14px; color:var(--text-light); margin-bottom:8px;">
+                        公司首款互动式保单创新产品，以"健康+保障"模式，用科技赋能业务。
+                    </p>
+                    <ul>
+                        <li>组织科技内部各团队和系统负责人对业务需求评估</li>
+                        <li>梳理业务流程，参与需求评审、技术方案讨论及测试案例评审</li>
+                        <li>跟进开发进度、SIT/UAT 测试问题及上线后验证</li>
+                        <li><strong>获年度复星智能科技条线项目推进奖</strong>，成为「科技赋能业务」标杆案例</li>
+                    </ul>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="card project-card">
+                    <div class="card-header">
+                        <h3>保单打印平台项目</h3>
+                        <span class="duration">2019.09 – 2020.03 · 6个月</span>
+                    </div>
+                    <div class="meta"><span class="tag">建信 · 项目经理</span></div>
+                    <p style="font-size:14px; color:var(--text-light); margin-bottom:8px;">
+                        建设公司统一的保单打印平台，实现打印流程的集中化、自动化与标准化管理。
+                    </p>
+                    <ul>
+                        <li>需求调研、立项材料编写，组织招投标工作</li>
+                        <li>制定详细项目计划（WBS），通过周报、里程碑评审会监控关键路径</li>
+                        <li>组织功能测试和性能测试，组织 UAT 全面业务场景验证</li>
+                        <li><strong>项目按时成功上线，实现全司保单打印的集中标准化管理</strong></li>
+                    </ul>
+                </div>
+
+                <!-- Project 7 -->
+                <div class="card project-card">
+                    <div class="card-header">
+                        <h3>风险整改 · 特案保全</h3>
+                        <span class="duration">2017.07 – 2018.04 · 9个月</span>
+                    </div>
+                    <div class="meta"><span class="tag">建信 · 开发</span></div>
+                    <p style="font-size:14px; color:var(--text-light); margin-bottom:8px;">
+                        为满足合规要求，独立负责「特案冻结」与「特案解冻」两个保全项目的分析与开发。
+                    </p>
+                    <ul>
+                        <li>独立完成需求分析、设计、开发工作（前端 JS+HTML，后端 J2EE，Oracle）</li>
+                        <li>完成需求规格说明书、概设、详设的编写</li>
+                        <li>配合完成集成测试和用户测试</li>
+                        <li><strong>9 个月内完成上线，补足公司司法冻结和临时冻结业务空缺</strong></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 专业技能 ===== -->
+    <section class="section" id="skills">
+        <div class="section-header">
+            <h2 class="section-title">专业技能</h2>
+            <p>技术栈与专业能力</p>
+        </div>
+        <div class="skills-grid">
+
+            <div class="card skill-category">
+                <h4><span class="icon">📋</span> 项目管理</h4>
+                <div class="skill-tags">
+                    <span class="skill-tag highlight">项目管理</span>
+                    <span class="skill-tag highlight">风险控制</span>
+                    <span class="skill-tag highlight">任务拆分</span>
+                    <span class="skill-tag highlight">进度控制</span>
+                    <span class="skill-tag">需求调研</span>
+                    <span class="skill-tag">需求分析</span>
+                    <span class="skill-tag">跨团队协作</span>
+                </div>
+            </div>
+
+            <div class="card skill-category">
+                <h4><span class="icon">🏦</span> 行业知识</h4>
+                <div class="skill-tags">
+                    <span class="skill-tag highlight">人身险业务</span>
+                    <span class="skill-tag highlight">信保业务全流程</span>
+                    <span class="skill-tag">产品/契约/保全/理赔</span>
+                    <span class="skill-tag">EAST 监管报送</span>
+                    <span class="skill-tag">征信报送</span>
+                </div>
+            </div>
+
+            <div class="card skill-category">
+                <h4><span class="icon">💻</span> 开发技术</h4>
+                <div class="skill-tags">
+                    <span class="skill-tag highlight">Java</span>
+                    <span class="skill-tag highlight">Python</span>
+                    <span class="skill-tag highlight">SQL</span>
+                    <span class="skill-tag">Shell</span>
+                    <span class="skill-tag">Linux</span>
+                    <span class="skill-tag">J2EE</span>
+                    <span class="skill-tag">Oracle</span>
+                    <span class="skill-tag">MySQL</span>
+                    <span class="skill-tag">SQL Server</span>
+                </div>
+            </div>
+
+            <div class="card skill-category">
+                <h4><span class="icon">🛠</span> 工具 & DevOps</h4>
+                <div class="skill-tags">
+                    <span class="skill-tag highlight">Git</span>
+                    <span class="skill-tag highlight">Docker</span>
+                    <span class="skill-tag highlight">Jenkins</span>
+                    <span class="skill-tag">Maven</span>
+                    <span class="skill-tag">Jira</span>
+                    <span class="skill-tag">Confluence</span>
+                    <span class="skill-tag">Axure</span>
+                    <span class="skill-tag">XMind</span>
+                    <span class="skill-tag">VS Code</span>
+                    <span class="skill-tag">SVN</span>
+                    <span class="skill-tag">云效</span>
+                </div>
+            </div>
+
+            <div class="card skill-category" style="grid-column: 1 / -1;">
+                <h4><span class="icon">📜</span> 专业认证</h4>
+                <div class="skill-tags">
+                    <span class="skill-tag highlight" style="font-size:14px; padding:8px 18px;">🏅 PMP 项目管理专业人士资格认证</span>
+                    <span class="skill-tag highlight" style="font-size:14px; padding:8px 18px;">🏅 系统集成项目管理工程师（中级）</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== 自我评价 ===== -->
+    <section class="section" id="eval" style="background:#fff; padding-top:56px; padding-bottom:56px; max-width:100%;">
+        <div style="max-width:1100px; margin:0 auto; padding:0 24px;">
+            <div class="section-header" style="text-align:center;">
+                <h2 class="section-title" style="display:inline-block;">自我评价</h2>
+            </div>
+            <div class="card eval-card" style="max-width:700px; margin:0 auto;">
+                <p class="quote">诚实正直，踏实勤奋，谦虚乐观。<br>擅于沟通协作，有团队精神，结果导向；<br>有技术追求，不断学习进化。</p>
+            </div>
+
+            <!-- Publications -->
+            <div style="margin-top:36px; max-width:700px; margin-left:auto; margin-right:auto;">
+                <h3 style="text-align:center; color:var(--primary); margin-bottom:16px;">📚 发表文章</h3>
+                <div class="card" style="font-size:13px; color:var(--text-light); line-height:2;">
+                    <p>1. 徐丹慧, 亢保元. 一个安全的基于身份的强指定验证者签名方案 [J]. <em>计算机科学</em>, 2016, 43(04): 50-52+57</p>
+                    <p>2. Kang, Baoyuan, and Danhui Xu. "A secure multi-receivers e-mail protocol." <em>Int'l Journal of Multimedia and Ubiquitous Engineering</em> 11.11 (2016): 335-342.</p>
+                    <p>3. Kang, Baoyuan, and Danhui Xu. "Secure electronic cash scheme with anonymity revocation." <em>Mobile Information Systems</em> 2016.1 (2016): 2620141.</p>
+                    <p>4. Kang, Baoyuan, and Danhui Xu. "A secure certificateless aggregate signature scheme." <em>Int'l Journal of Security and Its Applications</em> 10.3 (2016): 55-68.</p>
+                    <p>5. Kang, Baoyuan, and Danhui Xu. "An untraceable off-line electronic cash scheme without merchant frauds." <em>Int'l Journal of Hybrid Information Technology</em> 9.1 (2016): 431-442.</p>
+                    <p>6. Kang, Baoyuan, and Danhui Xu. "Perfect-Mail: A secure e-mail protocol with perfect forward secrecy." <em>British Journal of Mathematics & Computer Science</em> 12.5 (2016): 1-11.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+        <p>© 2026 徐丹慧 · 个人简历</p>
+        <p style="margin-top:4px;"><a href="mailto:xudanhui678@163.com">xudanhui678@163.com</a> · 150 2669 2375</p>
+    </footer>
+
+    <!-- ===== Back to Top ===== -->
+    <button class="back-top" id="backTop" title="回到顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+    <script>
+        // Back to Top button visibility
+        const backTop = document.getElementById('backTop');
+        window.addEventListener('scroll', () => {
+            backTop.classList.toggle('visible', window.scrollY > 400);
+        });
+    </script>
+
+</body>
+</html>
